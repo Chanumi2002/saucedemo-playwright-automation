@@ -26,7 +26,7 @@ tests/        test files
 test-data/    users and checkout data
 
 ## How to Run
-1. git clone https://github.com/YOUR-USERNAME/saucedemo-playwright-automation.git
+1. git clone https://github.com/Chanumi2002/saucedemo-playwright-automation.git
 2. cd saucedemo-playwright-automation
 3. npm install
 4. npx playwright install
