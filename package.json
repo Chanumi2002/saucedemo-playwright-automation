@@ -1,0 +1,22 @@
+{
+  "name": "saucedemo-playwright-automation",
+  "version": "1.0.0",
+  "description": "End-to-end test automation framework for https://www.saucedemo.com,\r built with Playwright and JavaScript.",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Chanumi2002/saucedemo-playwright-automation.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Chanumi2002/saucedemo-playwright-automation/issues"
+  },
+  "homepage": "https://github.com/Chanumi2002/saucedemo-playwright-automation#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11"
+  }
+}
