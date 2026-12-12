@@ -13,7 +13,8 @@ await page.goto('https://www.saucedemo.com/');
 await page.locator('[data-test = "username"]').fill('standard_user'); 
 await page.locator('[data-test = "password"]').fill('wrong_password'); 
 await page.locator('[data-test = "login-button"]').click();
-await expect(page.locator('[data-test = "error"]')).toHaveText('Epic sadface: Username or password do not match');
+await expect(page.locator('[data-test = "error"]'))
+    .toHaveText('Epic sadface: Username and password do not match any user in this service');
 });  
 
 test('LOG -03: Login with locked out user', async ({page}) => {
