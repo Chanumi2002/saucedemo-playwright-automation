@@ -1,57 +1,68 @@
-# SauceDemo Test Plan
+# SauceDemo – Software Test Plan
 
-**Application:** https://www.saucedemo.com
-**Tools:** Playwright, TypeScript, Page Object Model, GitHub Actions
+**Application:** https://www.saucedemo.com  
+**Tools:** Playwright, JavaScript, Page Object Model (POM), GitHub Actions  
 **Browsers:** Chromium, Firefox, WebKit
 
 ## 1. Scope
 
-**In scope:** login, products, cart, checkout, menu and navigation, special user accounts, basic cross-browser and responsive checks.
-
-**Out of scope:** performance and load testing, security testing, accessibility audits.
+| In Scope | Out of Scope |
+|---|---|
+| Login | Performance and load testing |
+| Products | Security testing |
+| Cart | Accessibility audits |
+| Checkout | |
+| Menu and navigation | |
+| Special user accounts | |
+| Basic cross-browser checks | |
+| Responsive checks | |
 
 ## 2. Test Data
 
-### Users
+### 2.1 Valid Users
 
 All users share the password `secret_sauce`.
 
-| Username | Purpose |
-|---|---|
-| `standard_user` | Normal flows |
-| `locked_out_user` | Locked account |
-| `problem_user` | Bug hunting |
-| `performance_glitch_user` | Slow login |
-| `error_user` | Error handling |
-| `visual_user` | Visual differences |
+| Username | Password | Purpose |
+|---|---|---|
+| `standard_user` | `secret_sauce` | Normal flows |
+| `locked_out_user` | `secret_sauce` | Locked account |
+| `problem_user` | `secret_sauce` | Bug hunting |
+| `performance_glitch_user` | `secret_sauce` | Slow login |
+| `error_user` | `secret_sauce` | Error handling |
+| `visual_user` | `secret_sauce` | Visual differences |
 
-### Invalid login data (data-driven)
+### 2.2 Invalid Login Data
 
 | Username | Password | Purpose |
 |---|---|---|
 | `invalid_user` | `secret_sauce` | Invalid username |
 | `standard_user` | `wrong_password` | Wrong password |
-| ` standard_user ` | `secret_sauce` | Leading/trailing spaces |
+| `standard_user` (with leading/trailing spaces) | `secret_sauce` | Leading/trailing spaces |
 | `STANDARD_USER` | `secret_sauce` | Username case sensitivity |
 | `standard_user` | `SECRET_SAUCE` | Password case sensitivity |
 | `' OR 1=1 --` | `secret_sauce` | Special characters |
 
-### Checkout data
+### 2.3 Checkout Data
 
-First name: `John`, last name: `Smith`, postal code: `10001`.
+| Field | Test Data |
+|---|---|
+| First Name | John |
+| Last Name | Smith |
+| Postal Code | 10001 |
 
 ## 3. Test Cases
 
-### 3.1 Login (LOG)
+### 3.1 Login Testing (LOG)
 
-| ID | Test case | Expected result |
+| Test ID | Test Scenario | Expected Result |
 |---|---|---|
 | LOG-01 | Login with valid credentials | Products page opens |
-| LOG-02 | Login with wrong password | Error: username and password do not match |
-| LOG-03 | Login with locked-out user | Error: user has been locked out |
+| LOG-02 | Login with wrong password | Error: Username and password do not match |
+| LOG-03 | Login with locked-out user | Error: User has been locked out |
 | LOG-04 | Login with empty username | Error: Username is required |
 | LOG-05 | Login with empty password | Error: Password is required |
-| LOG-06 | Login with invalid username | Error: username and password do not match |
+| LOG-06 | Login with invalid username | Error: Username and password do not match |
 | LOG-07 | Username with leading/trailing spaces | Login fails with an error |
 | LOG-08 | Username in wrong case (`STANDARD_USER`) | Login fails with an error |
 | LOG-09 | Password in wrong case | Login fails with an error |
@@ -62,9 +73,9 @@ First name: `John`, last name: `Smith`, postal code: `10001`.
 | LOG-14 | Browser back after logout | Products page is not accessible |
 | LOG-15 | Open `/inventory.html` without logging in | Redirected to login with an access error |
 
-### 3.2 Products (PRD)
+### 3.2 Products Testing (PRD)
 
-| ID | Test case | Expected result |
+| Test ID | Test Scenario | Expected Result |
 |---|---|---|
 | PRD-01 | View product list | 6 products, each with image, name, price and button |
 | PRD-02 | Sort by name A to Z | Alphabetical order |
@@ -76,9 +87,9 @@ First name: `John`, last name: `Smith`, postal code: `10001`.
 | PRD-08 | Remove a product from the list | Badge updates or disappears, button returns to Add |
 | PRD-09 | Open product details and go back | Correct name, price and description; Back returns to list |
 
-### 3.3 Cart (CRT)
+### 3.3 Cart Testing (CRT)
 
-| ID | Test case | Expected result |
+| Test ID | Test Scenario | Expected Result |
 |---|---|---|
 | CRT-01 | Add one product and open cart | Correct name, price and quantity 1 |
 | CRT-02 | Add multiple products and open cart | All products listed with correct prices |
@@ -89,9 +100,9 @@ First name: `John`, last name: `Smith`, postal code: `10001`.
 | CRT-07 | Click Checkout with empty cart | Observe and document behavior |
 | CRT-08 | Click a product name in the cart | Opens that product's details page |
 
-### 3.4 Checkout (CHK)
+### 3.4 Checkout Testing (CHK)
 
-| ID | Test case | Expected result |
+| Test ID | Test Scenario | Expected Result |
 |---|---|---|
 | CHK-01 | Empty first name | Error: First Name is required |
 | CHK-02 | Empty last name | Error: Last Name is required |
@@ -104,44 +115,60 @@ First name: `John`, last name: `Smith`, postal code: `10001`.
 | CHK-09 | Cart after completing an order | Cart is empty, no badge |
 | CHK-10 | Unusual input (very long text, special characters, letters in postal code) | Observe and document behavior |
 
-### 3.5 Menu and Navigation (NAV)
+### 3.5 Menu and Navigation Testing (NAV)
 
-| ID | Test case | Expected result |
+| Test ID | Test Scenario | Expected Result |
 |---|---|---|
 | NAV-01 | Open and close the burger menu | Menu shows and hides |
 | NAV-02 | Click All Items | Goes to products page |
 | NAV-03 | Click Reset App State | Cart is cleared, badge removed |
 
-### 3.6 Special Users (USR) – exploratory
+### 3.6 Special User Testing (USR) – Exploratory
 
-| ID | User | Test case | Expected result |
+| Test ID | User | Test Scenario | Expected Result |
 |---|---|---|---|
 | USR-01 | `problem_user` | Check product images | Document any wrong images |
 | USR-02 | `problem_user` | Add and remove products | Document any broken buttons |
 | USR-03 | `problem_user` | Complete checkout | Document any failures |
 | USR-04 | `error_user` | Sort, add products and checkout | Document any errors |
-| USR-05 | `performance_glitch_user` | Measure login time | Record the time and compare with `standard_user` |
+| USR-05 | `performance_glitch_user` | Measure login time and compare with `standard_user` | Record the time |
 
-### 3.7 Non-Functional (NF)
+### 3.7 Non-Functional Testing (NF)
 
-| ID | Test case | Expected result |
+| Test ID | Test Scenario | Expected Result |
 |---|---|---|
-| NF-01 | Run the main flow in Chromium, Firefox and WebKit | Same behavior in all three |
+| NF-01 | Run the main flow in Chromium, Firefox and WebKit | Same behavior in all three browsers |
 | NF-02 | Mobile viewport (375 × 667) | Layout is usable |
 | NF-03 | Keyboard navigation on the login form | Logical focus order |
 
 ## 4. Automation Approach
 
-- **Automate:** LOG, PRD, CRT, CHK and NAV. Automate NF where practical.
-- **Exploratory:** USR cases. Report real defects as bugs and mark the related tests with `test.fail()` or `test.fixme()` and a comment.
-- **Data-driven:** LOG-06 to LOG-10 run from one test that loops over the invalid login data table.
-- **Naming:** put the ID in each test title, for example `LOG-02: wrong password shows error`.
-- **Tags:** `@smoke` for LOG-01, PRD-06, CRT-01 and CHK-08. Everything else is `@regression`.
-- **Evidence:** screenshots and traces on failure. Log defects as bug reports in `docs/bugs/`.
+| Category | Approach |
+|---|---|
+| Automation scope | Automate LOG, PRD, CRT, CHK and NAV |
+| Non-functional tests | Automate where practical |
+| Exploratory testing | USR cases |
+| Defect reporting | Report real defects in `docs/bugs/` |
+| Defect handling | Use `test.fail()` or `test.fixme()` with comments where appropriate |
+| Data-driven testing | LOG-06 to LOG-10 run from one test that loops over invalid login data |
+| Naming convention | Include the test ID in every test title |
+| Smoke tags | LOG-01, PRD-06, CRT-01, CHK-08 |
+| Regression tags | All remaining tests |
+| Evidence | Screenshots and traces on failure |
 
-## 5. Summary
+## 5. Automation Order
 
-| Area | Cases |
+| Phase | Testing Area | Test Cases |
+|---|---|---|
+| Phase 1 | Login | LOG-01 to LOG-06 |
+| Phase 2 | Products | PRD-01 to PRD-08 |
+| Phase 3 | Cart | CRT-01 to CRT-06 |
+| Phase 4 | Checkout | CHK-01 to CHK-09 |
+| Phase 5 | Navigation and remaining cases | NAV-01 to NAV-03, then others as time allows |
+
+## 6. Test Plan Summary
+
+| Testing Area | Number of Test Cases |
 |---|---:|
 | Login | 15 |
 | Products | 9 |
