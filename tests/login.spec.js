@@ -24,4 +24,67 @@ await page.locator('[data-test = "password"]').fill('secret_sauce');
 await page.locator('[data-test = "login-button"]').click();
 await expect(page.locator('[data-test = "error"]')).toHaveText('Epic sadface: Sorry, this user has been locked out.');
 });
-    
+
+test('LOG-04: Login with empty username', async ({page}) => {
+await page.goto('https://www.saucedemo.com/');
+await page.locator('[data-test = "username"]').fill('');
+await page.locator('[data-test = "password"]').fill('secret_sauce');
+await page.locator('[data-test = "login-button"]').click();
+await expect(page.locator('[data-test = "error"]')).toHaveText('Epic sadface: Username is required');
+});
+
+test('LOG-05: Login with empty password', async ({page}) => {
+await page.goto('https://www.saucedemo.com/');
+await page.locator('[data-test = "username"]').fill('standard_user');
+await page.locator('[data-test = "password"]').fill('');
+await page.locator('[data-test = "login-button"]').click();
+await expect(page.locator('[data-test = "error"]')).toHaveText('Epic sadface: Password is required');
+});
+
+test('LOG-06: Login with invalid username', async ({page}) => {
+await page.goto('https://www.saucedemo.com/');
+await page.locator('[data-test = "username"]').fill('wrong_user');
+await page.locator('[data-test = "password"]').fill('secret_sauce');
+await page.locator('[data-test = "login-button"]').click();
+await expect(page.locator('[data-test = "error"]')).toHaveText('Epic sadface: Username and password do not match any user in this service');
+});
+
+test('LOG-07: Username with leading/trailing spaces', async ({page}) => {
+await page.goto('https://www.saucedemo.com/');
+await page.locator('[data-test = "username"]').fill('  standard_user '); 
+await page.locator('[data-test = "password"]').fill('secret_sauce'); 
+await page.locator('[data-test = "login-button"]').click();
+await expect(page.locator('[data-test = "error"]')).toHaveText('Epic sadface: Username and password do not match any user in this service');
+});
+
+test('LOG-08: Username in wrong case', async ({page}) => {
+await page.goto('https://www.saucedemo.com/');
+await page.locator('[data-test = "username"]').fill('STANDARD_USER');
+await page.locator('[data-test = "password"]').fill('secret_sauce');
+await page.locator('[data-test = "login-button"]').click();
+await expect(page.locator('[data-test = "error"]')).toHaveText('Epic sadface: Username and password do not match any user in this service');
+});
+
+test('LOG-09: Password in wrong case', async ({page}) => {
+await page.goto('https://www.saucedemo.com/');
+await page.locator('[data-test = "username"]').fill('standard_user');
+await page.locator('[data-test = "password"]').fill('SECRET_SAUCE');
+await page.locator('[data-test = "login-button"]').click();
+await expect(page.locator('[data-test = "error"]')).toHaveText('Epic sadface: Username and password do not match any user in this service');
+});
+
+test('LOG -10: Login with special characters in usename' ,async({page}) => {
+await page.goto('https://www.saucedemo.com/');
+await page.locator('[data-test = "username"]').fill('12@#,*');
+await page.locator('[data-test = "password"]').fill('secret_sauce');
+await page.locator('[data-test = "login-button"]').click();
+await expect(page.locator('[data-test = "error"]')).toHaveText('Epic sadface: Username and password do not match any user in this service');
+});
+
+test('LOG 11:Press Enter to submit the form' ,async ({page}) => {
+await page.goto('https://www.saucedemo.com/');
+await page.locator('[data-test= "username"]').fill('standard_user');
+await page.locator('[data-test = "password"]').fill('secret_sauce');
+await page.locator('[data-test = "password"]').press('Enter');
+await expect(page).toHaveURL('https://www.saucedemo.com/inventory.html'); 
+});
