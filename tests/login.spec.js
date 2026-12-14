@@ -88,3 +88,70 @@ await page.locator('[data-test = "password"]').fill('secret_sauce');
 await page.locator('[data-test = "password"]').press('Enter');
 await expect(page).toHaveURL('https://www.saucedemo.com/inventory.html'); 
 });
+
+
+test('LOG-12: Password field masking', async ({page}) => {
+await page.goto('https://www.saucedemo.com/');
+await page.locator('[data-test="username"]').fill('standard_user');
+await page.locator('[data-test="password"]').fill('secret_sauce');
+await expect(page.locator('[data-test="password"]')).toHaveAttribute('type', 'password');
+});
+
+
+
+test('LOG-13: Logout from the menu', async ({page}) => {
+
+    await page.goto('https://www.saucedemo.com/');
+
+    await page.locator('[data-test="username"]').fill('standard_user');
+    await page.locator('[data-test="password"]').fill('secret_sauce');
+    await page.locator('[data-test="login-button"]').click();
+
+    // Open menu
+    await page.locator('#react-burger-menu-btn').click();
+
+    // Click logout
+    await page.locator('[data-test="logout-sidebar-link"]').click();
+
+    // Verify logout
+    await expect(page).toHaveURL('https://www.saucedemo.com/');
+    await expect(page.locator('[data-test="login-button"]')).toBeVisible();
+
+});
+
+
+
+test('LOG-14: Browser back after logout', async ({page}) => {
+
+    await page.goto('https://www.saucedemo.com/');
+
+    // Login
+    await page.locator('[data-test="username"]').fill('standard_user');
+    await page.locator('[data-test="password"]').fill('secret_sauce');
+    await page.locator('[data-test="login-button"]').click();
+
+    // Logout
+    await page.locator('#react-burger-menu-btn').click();
+    await page.locator('[data-test="logout-sidebar-link"]').click();
+
+    // Browser back
+    await page.goBack();
+
+    // Verify user is not logged in
+    await expect(page.locator('[data-test="login-button"]')).toBeVisible();
+
+});
+
+
+test('LOG-15: Access inventory page without login', async ({page}) => {
+
+    // Directly open inventory page
+    await page.goto('https://www.saucedemo.com/inventory.html');
+
+    // Verify redirect to login page
+    await expect(page).toHaveURL('https://www.saucedemo.com/');
+
+    // Verify login button is visible
+    await expect(page.locator('[data-test="login-button"]')).toBeVisible();
+
+});
